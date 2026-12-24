@@ -111,6 +111,46 @@ input, select {
   color: #B6530B;
 }
 
+html {
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+
+button, input, select {
+  font-size: 16px;
+  max-width: 100%;
+}
+
+nav {
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+nav button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.card, .task {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+  
 
 </style>
 
