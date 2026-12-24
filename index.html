@@ -1,421 +1,353 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="theme-color" content="#171515">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B6530B">
 <title>Life Planner</title>
-
 <style>
-
-
-* {
-  box-sizing: border-box;
+:root{
+--bg:#F2E8D8;--paper:#FAF5EC;--sand:#E5D4BF;
+--orange:#B6530B;--rust:#C86A32;--gold:#E49A32;
+--wine:#651D27;--brown:#38251F;--navy:#23496A;
+--olive:#425333;--muted:#806B5C;--line:#D8C2A9;
 }
-
-body {
-  margin: 0;
-  background: #F2E8D8;
-  color: #38251F;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  padding: 24px 18px;
-}
-
-header {
-  margin-bottom: 28px;
-}
-
-h1 {
-  font-size: 32px;
-  margin: 8px 0;
-  color: #651D27;
-  letter-spacing: -1px;
-}
-
-h2 {
-  font-size: 19px;
-  color: #651D27;
-}
-
-p {
-  color: #806B5C;
-}
-
-.small {
-  font-size: 12px;
-  color: #806B5C;
-}
-
-nav {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  margin-bottom: 24px;
-}
-
-button {
-  border: 0;
-  border-radius: 18px;
-  padding: 12px 17px;
-  background: #E5D4BF;
-  color: #38251F;
-  font-size: 14px;
-}
-
-button.active {
-  background: #651D27;
-  color: #F2E8D8;
-}
-
-.card {
-  background: #E9D9C5;
-  border-radius: 20px;
-  padding: 17px;
-  margin: 12px 0;
-  border: 1px solid #D8C2A9;
-}
-
-input, select {
-  background: #F8F1E8;
-  color: #38251F;
-  border: 1px solid #D8C2A9;
-  border-radius: 13px;
-  padding: 13px;
-  width: 100%;
-  margin: 6px 0;
-}
-
-.task {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #D8C2A9;
-}
-
-.task input {
-  width: 20px;
-}
-
-.pink {
-  color: #651D27;
-}
-
-.orange {
-  color: #B6530B;
-}
-
-html {
-  width: 100%;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: hidden;
-  padding-left: max(18px, env(safe-area-inset-left));
-  padding-right: max(18px, env(safe-area-inset-right));
-}
-
-button, input, select {
-  font-size: 16px;
-  max-width: 100%;
-}
-
-nav {
-  max-width: 100%;
-  scrollbar-width: none;
-}
-
-nav button {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.card, .task {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-  
-
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;padding:calc(22px + env(safe-area-inset-top)) 18px calc(35px + env(safe-area-inset-bottom));width:100%;max-width:600px;min-height:100vh;margin-inline:auto;background:var(--bg);color:var(--brown);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{margin-bottom:23px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}
+h1{font-family:Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;color:var(--wine);margin:10px 0}
+h2{font-family:Georgia,serif;font-size:21px;font-weight:400;color:var(--wine);margin:0 0 12px}
+h3{font-size:14px;margin:0;color:var(--brown)}
+p{color:var(--muted);line-height:1.5}
+.sub{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;margin-bottom:10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex-shrink:0;border:0;border-radius:30px;background:var(--sand);color:var(--brown);padding:11px 16px;font-size:13px}
+nav button.active{background:var(--wine);color:var(--paper)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;min-width:0}
+.hero{background:var(--orange);color:#fff4e7;border:0;padding:21px}
+.hero h2{color:#fff4e7;font-size:26px}
+.hero p{color:#F5D7BE;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--sand);border-radius:16px;padding:14px;min-width:0}
+.stat strong{display:block;font:30px Georgia,serif;color:var(--wine)}
+.stat span{font-size:11px;color:var(--muted)}
+.field{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--brown);margin:6px 0 12px;min-width:0}
+.btn{border:0;border-radius:30px;padding:12px 17px;background:var(--wine);color:white;font-size:13px}
+.btn.orange{background:var(--orange)}
+.btn.light{background:var(--sand);color:var(--brown)}
+.btn.small{padding:8px 12px;font-size:12px}
+label{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+.habit{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
+.habit:last-child{border:0}
+.habit-info{flex:1;min-width:0}
+.habit-info strong{font-size:14px;display:block;overflow-wrap:anywhere}
+.habit-info small{font-size:11px;color:var(--muted)}
+.check{width:25px;height:25px;flex-shrink:0;accent-color:var(--wine)}
+.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:var(--sand);color:var(--brown);white-space:nowrap}
+.block{padding:13px;border-radius:14px;margin:9px 0;border-left:4px solid var(--rust);background:#F0E0CC}
+.block.hard{border-left-color:var(--wine)}
+.block.event{border-left-color:var(--navy)}
+.block strong{font-size:14px}
+.block small{display:block;color:var(--muted);margin-top:5px}
+.progress{height:8px;background:var(--sand);border-radius:20px;overflow:hidden;margin:8px 0 15px}
+.progress span{display:block;height:100%;background:var(--orange);border-radius:20px}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekdays{text-align:center;color:var(--muted);font-size:10px;margin-bottom:7px}
+.day{background:var(--sand);border-radius:9px;min-height:43px;padding:7px 2px;text-align:center;font-size:12px}
+.day.today{outline:2px solid var(--wine)}
+.day.marked{background:#D6A17A;color:#38251F}
+.day small{display:block;font-size:9px;margin-top:4px}
+.chart{display:flex;align-items:end;gap:8px;height:125px;padding:10px 0}
+.bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;min-width:0}
+.bar{width:100%;max-width:28px;background:var(--rust);border-radius:7px 7px 2px 2px;min-height:3px}
+.bar-wrap small{font-size:10px;color:var(--muted)}
+.empty{padding:15px 0;color:var(--muted);font-size:13px}
+.moon{font-size:65px;text-align:center;padding:12px}
+.hidden{display:none!important}
+footer{text-align:center;font-size:10px;color:var(--muted);padding:20px}
+@media(max-width:360px){body{padding-left:13px;padding-right:13px}h1{font-size:30px}.card{padding:14px}.tag{font-size:9px}}
 </style>
-
 </head>
-
 <body>
-
 <header>
-
-<div class="small">PERSONAL LIFE SYSTEM · 2027</div>
-
-<h1>Make time count.</h1>
-
-<p id="date"></p>
-
+<div class="eyebrow">PERSONAL LIFE SYSTEM · 2027</div>
+<h1>A life in balance.</h1>
+<div class="sub" id="todayDate"></div>
 </header>
 
-<nav>
-
-<button class="active" onclick="show('daily',this)">Daily</button>
-
-<button onclick="show('weekly',this)">Weekly</button>
-
-<button onclick="show('monthly',this)">Monthly</button>
-
-<button onclick="show('moon',this)">Moon</button>
-
+<nav id="nav">
+<button class="active" data-page="today">Today</button>
+<button data-page="week">Week</button>
+<button data-page="month">Month</button>
+<button data-page="habits">Habits</button>
+<button data-page="insights">Insights</button>
+<button data-page="moon">Moon</button>
 </nav>
 
-<main id="content"></main>
+<main id="app"></main>
+<footer>MAKE TIME COUNT · YOUR LIFE, YOUR RHYTHM</footer>
 
 <script>
+const $=id=>document.getElementById(id);
+const key='lifePlannerV2';
+let data;
+try{data=JSON.parse(localStorage.getItem(key))||{};}catch(e){data={};}
+data.habits=data.habits||[];
+data.blocks=data.blocks||[];
+data.logs=data.logs||{};
+let page='today';
+let selectedDate=localDate(new Date());
 
-let habits=JSON.parse(localStorage.getItem('habits')||'[]');
-
-let tasks=JSON.parse(localStorage.getItem('tasks')||'[]');
-
-let current='daily';
-
-document.getElementById('date').textContent=
-
-new Date().toLocaleDateString(undefined,
-
-{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-
-function save(){
-
-localStorage.setItem('habits',JSON.stringify(habits));
-
-localStorage.setItem('tasks',JSON.stringify(tasks));
-
+function localDate(d){
+return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 }
-
-function show(page,button){
-
-current=page;
-
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-
-if(button)button.classList.add('active');
-
+function dateObj(s){return new Date(s+'T12:00:00');}
+function save(){localStorage.setItem(key,JSON.stringify(data));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(s){return dateObj(s).toLocaleDateString(undefined,{month:'short',day:'numeric'});}
+function weekStart(s){
+let d=dateObj(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return localDate(d);
+}
+function addDays(s,n){let d=dateObj(s);d.setDate(d.getDate()+n);return localDate(d);}
+function logFor(s){return data.logs[s]||(data.logs[s]={});}
+function completed(h,s){return !!(data.logs[s]&&data.logs[s][h.id]);}
+function habitDue(h,s){
+let d=dateObj(s),day=d.getDay(),date=d.getDate();
+if(h.frequency==='Daily')return true;
+if(h.frequency==='Twice weekly')return true;
+if(h.frequency==='Weekly')return day===1;
+if(h.frequency==='Monthly')return date===1;
+return true;
+}
+function weekCount(h,s){
+let start=weekStart(s),count=0;
+for(let i=0;i<7;i++)if(completed(h,addDays(start,i)))count++;
+return count;
+}
+function monthCount(h,s){
+let d=dateObj(s),count=0;
+for(let i=1;i<=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();i++){
+let day=localDate(new Date(d.getFullYear(),d.getMonth(),i));
+if(completed(h,day))count++;
+}
+return count;
+}
+function target(h){
+return h.frequency==='Daily'?7:h.frequency==='Twice weekly'?2:1;
+}
+function frequencyLabel(h){return h.frequency==='Twice weekly'?'2× / week':h.frequency;}
+function categoryEmoji(c){
+return ({Fitness:'🏃',Social:'🎭',Family:'♥',Creative:'✦',Personal:'☀',Learning:'📚'})[c]||'✦';
+}
+function go(p){
+page=p;
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
 render();
-
 }
-
-function addHabit(){
-
-let name=document.getElementById('habitName').value.trim();
-
-let frequency=document.getElementById('frequency').value;
-
-if(!name)return;
-
-habits.push({name,frequency,done:false});
-
-save();render();
-
-}
-
-function addTask(){
-
-let name=document.getElementById('taskName').value.trim();
-
-let type=document.getElementById('taskType').value;
-
-let time=document.getElementById('taskTime').value;
-
-if(!name)return;
-
-tasks.push({name,type,time});
-
-save();render();
-
-}
+$('nav').addEventListener('click',e=>{
+let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page);
+});
+$('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 
 function render(){
-
-let html='';
-
-if(current==='daily'){
-
-html=`
-
-<div class="card">
-
-<div class="small">TODAY'S FOCUS</div>
-
-<h2>Build a day worth living.</h2>
-
-<div id="list"></div>
-
+if(page==='today')todayPage();
+if(page==='week')weekPage();
+if(page==='month')monthPage();
+if(page==='habits')habitsPage();
+if(page==='insights')insightsPage();
+if(page==='moon')moonPage();
+}
+function habitRows(s){
+let due=data.habits.filter(h=>habitDue(h,s));
+if(!due.length)return '<div class="empty">No habits scheduled for this day.</div>';
+return due.map(h=>`
+<div class="habit">
+<input class="check" type="checkbox" ${completed(h,s)?'checked':''} onchange="toggleHabit('${h.id}','${s}',this.checked)">
+<div class="habit-info"><strong>${categoryEmoji(h.category)} ${esc(h.name)}</strong>
+<small>${esc(h.category)} · ${esc(frequencyLabel(h))}</small></div>
+<span class="tag">${completed(h,s)?'Done':'To do'}</span>
+</div>`).join('');
+}
+function blockRows(s){
+let arr=data.blocks.filter(b=>b.date===s).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+if(!arr.length)return '<div class="empty">No scheduled blocks yet.</div>';
+return arr.map(b=>`
+<div class="block ${b.type}">
+<div class="row"><strong>${esc(b.name)}</strong><span class="tag">${b.type==='hard'?'FIXED':b.type==='soft'?'FLEXIBLE':'EVENT'}</span></div>
+<small>${b.time?esc(b.time):'Flexible time'}${b.end?' – '+esc(b.end):''}${b.note?' · '+esc(b.note):''}</small>
+<div style="text-align:right;margin-top:7px"><button class="btn light small" onclick="removeBlock('${b.id}')">Remove</button></div>
+</div>`).join('');
+}
+function todayPage(){
+let done=data.habits.filter(h=>completed(h,selectedDate)).length;
+let due=data.habits.filter(h=>habitDue(h,selectedDate)).length;
+$('app').innerHTML=`
+<div class="card hero">
+<div class="eyebrow" style="color:#F5D7BE">YOUR DAILY SPACE</div>
+<h2>Make today count.</h2>
+<p>Small actions. A life thoughtfully lived.</p>
+<div class="row"><strong>${done} / ${due} habits complete</strong><strong>${due?Math.round(done/due*100):0}%</strong></div>
+<div class="progress" style="background:#8E471E"><span style="width:${due?done/due*100:0}%;background:#F4D6B9"></span></div>
 </div>
-
 <div class="card">
-
-<h2>Add a time block</h2>
-
-<input id="taskName" placeholder="What are you doing?">
-
-<input id="taskTime" type="time">
-
-<select id="taskType">
-
-<option value="hard">Hard · Fixed time</option>
-
-<option value="soft">Soft · Flexible time</option>
-
-<option value="event">Event</option>
-
-</select>
-
-<button onclick="addTask()">+ Add block</button>
-
+<div class="row"><h2>Daily habits</h2><button class="btn light small" onclick="go('habits')">Manage</button></div>
+<div class="row" style="margin-bottom:12px"><button class="btn light small" onclick="moveDate(-1)">← Previous</button><strong>${fmt(selectedDate)}</strong><button class="btn light small" onclick="moveDate(1)">Next →</button></div>
+${habitRows(selectedDate)}
 </div>
-
 <div class="card">
-
-<h2>My habits</h2>
-
-<input id="habitName" placeholder="e.g. Go to run club">
-
-<select id="frequency">
-
-<option value="Daily">Daily</option>
-
-<option value="Twice weekly">Twice weekly</option>
-
-<option value="Weekly">Weekly</option>
-
-<option value="Monthly">Monthly</option>
-
-</select>
-
-<button onclick="addHabit()">+ Add habit</button>
-
-</div>`;
-
-}else if(current==='weekly'){
-
-html=`<div class="card"><div class="small">WEEKLY OVERVIEW</div>
-
-<h2>Seven days. Your own rhythm.</h2>
-
-<div id="list"></div></div>
-
-<div class="card"><h2>Weekly habits</h2>
-
-${habits.map(h=>`<div class="task">${h.name}<span class="small"> · ${h.frequency}</span></div>`).join('')}
-
-</div>`;
-
-}else if(current==='monthly'){
-
-html=`<div class="card"><div class="small">MONTHLY OVERVIEW</div>
-
-<h2>Your month, intentionally.</h2>
-
-<div id="calendar"></div></div>`;
-
-}else{
-
-html=`<div class="card"><div class="small">LUNAR CYCLE</div>
-
-<h2>Observe the rhythm of the moon.</h2>
-
-<div style="font-size:65px;text-align:center">🌙</div>
-
-<p id="phase"></p>
-
-<div id="calendar"></div>
-
-</div>`;
-
-}
-
-document.getElementById('content').innerHTML=html;
-
-if(current==='daily'||current==='weekly'){
-
-let list=document.getElementById('list');
-
-if(list)list.innerHTML=tasks.map((t,i)=>`
-
-<div class="task">
-
-<div style="flex:1">
-
-<strong>${t.name}</strong>
-
-<div class="small">${t.time||'Flexible'} · ${t.type}</div>
-
+<div class="row"><h2>Time blocks & events</h2><span class="tag">${fmt(selectedDate)}</span></div>
+${blockRows(selectedDate)}
+<h3 style="margin-top:17px">Add a block</h3>
+<label>Activity or event</label><input class="field" id="blockName" placeholder="Run club, work, dinner...">
+<div class="grid2">
+<div><label>Start time</label><input class="field" id="blockTime" type="time"></div>
+<div><label>End time</label><input class="field" id="blockEnd" type="time"></div>
 </div>
-
-<button onclick="removeTask(${i})">×</button>
-
-</div>`).join('')||'<p>No blocks yet. Add your first one.</p>';
-
+<label>Block type</label>
+<select class="field" id="blockType"><option value="soft">Soft · Flexible</option><option value="hard">Hard · Fixed</option><option value="event">Event</option></select>
+<label>Note (optional)</label><input class="field" id="blockNote" placeholder="Location or details">
+<button class="btn orange" onclick="addBlock()">Add to day +</button>
+</div>`;
 }
-
-if(current==='monthly'){
-
-let d=new Date(),year=d.getFullYear(),month=d.getMonth();
-
-document.getElementById('calendar').innerHTML=
-
-'<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">'+
-
-Array.from({length:new Date(year,month+1,0).getDate()},(_,i)=>
-
-`<div class="card" style="padding:9px;text-align:center">${i+1}</div>`).join('')+'</div>';
-
+function moveDate(n){selectedDate=addDays(selectedDate,n);render();}
+function addBlock(){
+let name=$('blockName').value.trim();if(!name)return alert('Add an activity name first.');
+data.blocks.push({id:crypto.randomUUID(),name,date:selectedDate,time:$('blockTime').value,end:$('blockEnd').value,type:$('blockType').value,note:$('blockNote').value.trim()});
+save();render();
 }
-
-if(current==='moon'){
-
-let d=new Date(),synodic=29.530588853;
-
-let known=new Date(Date.UTC(2000,0,6,18,14));
-
-let days=(d-known)/86400000;
-
-let age=((days%synodic)+synodic)%synodic;
-
-let phases=['New Moon','Waxing Crescent','First Quarter',
-
-'Waxing Gibbous','Full Moon','Waning Gibbous',
-
-'Last Quarter','Waning Crescent'];
-
-let index=Math.floor(age/synodic*8);
-
-document.getElementById('phase').textContent=
-
-phases[index]+' · Approximate lunar age: '+age.toFixed(1)+' days';
-
+function removeBlock(id){data.blocks=data.blocks.filter(b=>b.id!==id);save();render();}
+function toggleHabit(id,s,v){
+logFor(s)[id]=v;if(!v)delete data.logs[s][id];save();render();
 }
-
+function weekPage(){
+let start=weekStart(selectedDate);
+let days=Array.from({length:7},(_,i)=>addDays(start,i));
+$('app').innerHTML=`
+<div class="card hero"><div class="eyebrow" style="color:#F5D7BE">WEEKLY VIEW</div><h2>Your week, intentionally.</h2><p>${fmt(days[0])} — ${fmt(days[6])}</p></div>
+<div class="card">
+<div class="row"><button class="btn light small" onclick="selectedDate=addDays(selectedDate,-7);render()">← Previous</button><strong>Week overview</strong><button class="btn light small" onclick="selectedDate=addDays(selectedDate,7);render()">Next →</button></div>
+<div class="weekdays" style="margin-top:18px">${['M','T','W','T','F','S','S'].map(x=>`<div>${x}</div>`).join('')}</div>
+<div class="calendar">${days.map(d=>`<button class="day ${d===localDate(new Date())?'today':''}" onclick="selectedDate='${d}';go('today')">${dateObj(d).getDate()}<small>${data.blocks.filter(b=>b.date===d).length} events</small></button>`).join('')}</div>
+</div>
+<div class="card"><h2>Weekly habit targets</h2>
+${data.habits.map(h=>{
+let n=weekCount(h,selectedDate),t=target(h);
+return `<div style="margin:15px 0"><div class="row"><strong>${categoryEmoji(h.category)} ${esc(h.name)}</strong><span class="tag">${n}/${t}</span></div><div class="progress"><span style="width:${Math.min(100,n/t*100)}%"></span></div></div>`;
+}).join('')||'<p class="empty">Add habits to see your weekly targets.</p>'}
+</div>
+<div class="card"><h2>This week's events</h2>
+${days.map(d=>{let b=data.blocks.filter(x=>x.date===d);return b.length?`<p><strong>${fmt(d)}</strong></p>${b.map(x=>`<div class="block ${x.type}"><strong>${esc(x.name)}</strong><small>${x.time||'Flexible'} · ${x.type}</small></div>`).join('')}`:''}).join('')||'<p class="empty">No events scheduled this week.</p>'}
+</div>`;
 }
-
-function removeTask(i){tasks.splice(i,1);save();render();}
-
+function monthPage(){
+let d=dateObj(selectedDate),year=d.getFullYear(),month=d.getMonth();
+let first=new Date(year,month,1),offset=(first.getDay()+6)%7;
+let total=new Date(year,month+1,0).getDate();
+let cells=Array(offset).fill(null).concat(Array.from({length:total},(_,i)=>i+1));
+$('app').innerHTML=`
+<div class="card hero"><div class="eyebrow" style="color:#F5D7BE">MONTHLY VIEW</div><h2>${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h2><p>Your commitments, experiences and progress.</p></div>
+<div class="card">
+<div class="row"><button class="btn light small" onclick="selectedDate=localDate(new Date(${year},${month-1},1));render()">←</button><strong>${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</strong><button class="btn light small" onclick="selectedDate=localDate(new Date(${year},${month+1},1));render()">→</button></div>
+<div class="weekdays" style="margin-top:17px">${['M','T','W','T','F','S','S'].map(x=>`<div>${x}</div>`).join('')}</div>
+<div class="calendar">${cells.map(day=>day===null?'<div></div>':(()=>{
+let s=localDate(new Date(year,month,day)),events=data.blocks.filter(b=>b.date===s).length,done=data.habits.some(h=>completed(h,s));
+return `<button class="day ${s===localDate(new Date())?'today':''} ${done?'marked':''}" onclick="selectedDate='${s}';go('today')">${day}<small>${events?'● '+events:''}${done?'✓':''}</small></button>`;
+})()).join('')}</div>
+</div>
+<div class="card"><h2>Monthly habit progress</h2>
+${data.habits.map(h=>`<div style="margin:13px 0"><div class="row"><strong>${esc(h.name)}</strong><span class="tag">${monthCount(h,selectedDate)} completed</span></div></div>`).join('')||'<p class="empty">Your habits will appear here.</p>'}
+</div>`;
+}
+function habitsPage(){
+$('app').innerHTML=`
+<div class="card hero"><div class="eyebrow" style="color:#F5D7BE">YOUR ROUTINES</div><h2>Build a life you enjoy.</h2><p>Consistency without making every day identical.</p></div>
+<div class="card"><h2>Create a habit</h2>
+<label>Habit name</label><input class="field" id="habitName" placeholder="e.g. Attend run club">
+<label>Category</label><select class="field" id="habitCategory"><option>Fitness</option><option>Social</option><option>Family</option><option>Creative</option><option>Personal</option><option>Learning</option></select>
+<label>Frequency</label><select class="field" id="habitFrequency"><option>Daily</option><option>Twice weekly</option><option>Weekly</option><option>Monthly</option></select>
+<button class="btn orange" onclick="addHabit()">Create habit +</button>
+</div>
+<div class="card"><h2>Your habits</h2>
+${data.habits.map(h=>`<div class="habit"><div class="habit-info"><strong>${categoryEmoji(h.category)} ${esc(h.name)}</strong><small>${esc(h.category)} · ${esc(frequencyLabel(h))}</small></div><button class="btn light small" onclick="deleteHabit('${h.id}')">Delete</button></div>`).join('')||'<p class="empty">You haven't created any habits yet.</p>'}
+</div>`;
+}
+function addHabit(){
+let name=$('habitName').value.trim();if(!name)return alert('Enter a habit name.');
+data.habits.push({id:crypto.randomUUID(),name,category:$('habitCategory').value,frequency:$('habitFrequency').value});
+save();render();
+}
+function deleteHabit(id){
+if(!confirm('Delete this habit and its completion history?'))return;
+data.habits=data.habits.filter(h=>h.id!==id);
+Object.keys(data.logs).forEach(s=>delete data.logs[s][id]);
+save();render();
+}
+function insightsPage(){
+let today=localDate(new Date()),start=weekStart(today),done=0,total=0;
+for(let i=0;i<7;i++){
+let s=addDays(start,i);
+data.habits.filter(h=>habitDue(h,s)).forEach(h=>{total++;if(completed(h,s))done++;});
+}
+let pct=total?Math.round(done/total*100):0;
+let bars=Array.from({length:7},(_,i)=>{
+let s=addDays(start,i),a=data.habits.filter(h=>habitDue(h,s)),n=a.filter(h=>completed(h,s)).length;
+return {label:dateObj(s).toLocaleDateString(undefined,{weekday:'short'}),value:a.length?Math.round(n/a.length*100):0};
+});
+let cats={};
+data.habits.forEach(h=>{cats[h.category]=(cats[h.category]||0)+Object.keys(data.logs).filter(s=>data.logs[s][h.id]).length;});
+let max=Math.max(1,...Object.values(cats));
+$('app').innerHTML=`
+<div class="card hero"><div class="eyebrow" style="color:#F5D7BE">YOUR ANALYSIS</div><h2>Progress, not perfection.</h2><p>Insights calculated from your saved completion history.</p></div>
+<div class="grid2">
+<div class="stat"><strong>${pct}%</strong><span>This week's completion</span></div>
+<div class="stat"><strong>${done}/${total}</strong><span>Completed / scheduled</span></div>
+<div class="stat"><strong>${data.habits.length}</strong><span>Active habits</span></div>
+<div class="stat"><strong>${data.blocks.length}</strong><span>Scheduled blocks</span></div>
+</div>
+<div class="card"><h2>Weekly consistency</h2><div class="chart">${bars.map(b=>`<div class="bar-wrap"><div class="bar" style="height:${Math.max(3,b.value)}%"></div><small>${b.label}</small></div>`).join('')}</div><p class="sub">Daily completion percentage for this week.</p></div>
+<div class="card"><h2>Category activity</h2>
+${Object.keys(cats).length?Object.entries(cats).map(([c,n])=>`<div style="margin:14px 0"><div class="row"><strong>${categoryEmoji(c)} ${esc(c)}</strong><span class="tag">${n} completions</span></div><div class="progress"><span style="width:${n/max*100}%"></span></div></div>`).join(''):'<p class="empty">Complete some habits to see category analysis.</p>'}
+</div>
+<div class="card"><h2>Habit breakdown</h2>
+${data.habits.map(h=>{let n=Object.keys(data.logs).filter(s=>data.logs[s][h.id]).length;return `<div class="habit"><div class="habit-info"><strong>${esc(h.name)}</strong><small>${esc(h.frequency)}</small></div><span class="tag">${n} total</span></div>`}).join('')||'<p class="empty">No habits to analyze yet.</p>'}
+<p class="sub">Your analysis grows as you record more activity. No invented historical data.</p>
+</div>`;
+}
+function moonInfo(date){
+const syn=29.530588853,epoch=Date.UTC(2000,0,6,18,14);
+let days=(date.getTime()-epoch)/86400000;
+let age=((days%syn)+syn)%syn;
+let phases=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
+let emojis=['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];
+let i=Math.floor(age/syn*8);
+return {age,phase:phases[i],emoji:emojis[i],nextFull:Math.ceil(((14.765-age+syn)%syn)),nextNew:Math.ceil(((syn-age)%syn))};
+}
+function moonPage(){
+let d=dateObj(selectedDate),m=moonInfo(d);
+let months=Array.from({length:12},(_,i)=>{
+let dt=new Date(2027,i,15),mi=moonInfo(dt);
+return `<div class="block"><strong>${dt.toLocaleDateString(undefined,{month:'long'})}</strong><small>${mi.emoji} Approximate phase around the 15th · ${mi.phase}</small></div>`;
+});
+$('app').innerHTML=`
+<div class="card hero"><div class="eyebrow" style="color:#F5D7BE">LUNAR JOURNAL · 2027</div><h2>Time follows its own rhythm.</h2><p>Observe the lunar cycle alongside your own routines.</p></div>
+<div class="card">
+<div class="moon">${m.emoji}</div>
+<h2 style="text-align:center">${m.phase}</h2>
+<p style="text-align:center">Approximate lunar age: ${m.age.toFixed(1)} days</p>
+<div class="grid2"><div class="stat"><strong>${m.nextFull}</strong><span>Days until full moon</span></div><div class="stat"><strong>${m.nextNew}</strong><span>Days until new moon</span></div></div>
+<p class="sub">Phase estimate for ${fmt(selectedDate)}. Exact astronomical phase times can differ by timezone and calculation method.</p>
+</div>
+<div class="card"><h2>2027 moon year</h2>${months.join('')}
+<p class="sub">Monthly mid-month estimates, not exact full and new moon dates.</p></div>`;
+}
 render();
-
 </script>
-
 </body>
-
 </html>
