@@ -1,0 +1,323 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#171515">
+
+<title>Life Planner</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#171515;color:#f2e9df;
+
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:24px 18px}
+
+h1{font-size:32px;margin:8px 0}
+
+p{color:#aa9c91}
+
+header{margin-bottom:28px}
+
+nav{display:flex;gap:8px;overflow:auto;margin-bottom:24px}
+
+button{border:0;border-radius:20px;padding:12px 17px;
+
+background:#302927;color:#eee;font-size:14px}
+
+button.active{background:#853e50}
+
+.card{background:#272221;border-radius:18px;padding:17px;margin:12px 0}
+
+.small{font-size:12px;color:#b9a99e}
+
+input,select{background:#39312e;color:white;border:0;
+
+border-radius:12px;padding:12px;width:100%;margin:6px 0}
+
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;
+
+border-bottom:1px solid #443a36}
+
+.task input{width:20px}
+
+.pink{color:#e2a1a9}
+
+.orange{color:#d69a69}
+
+h2{font-size:19px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="small">PERSONAL LIFE SYSTEM · 2027</div>
+
+<h1>Make time count.</h1>
+
+<p id="date"></p>
+
+</header>
+
+<nav>
+
+<button class="active" onclick="show('daily',this)">Daily</button>
+
+<button onclick="show('weekly',this)">Weekly</button>
+
+<button onclick="show('monthly',this)">Monthly</button>
+
+<button onclick="show('moon',this)">Moon</button>
+
+</nav>
+
+<main id="content"></main>
+
+<script>
+
+let habits=JSON.parse(localStorage.getItem('habits')||'[]');
+
+let tasks=JSON.parse(localStorage.getItem('tasks')||'[]');
+
+let current='daily';
+
+document.getElementById('date').textContent=
+
+new Date().toLocaleDateString(undefined,
+
+{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+
+function save(){
+
+localStorage.setItem('habits',JSON.stringify(habits));
+
+localStorage.setItem('tasks',JSON.stringify(tasks));
+
+}
+
+function show(page,button){
+
+current=page;
+
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+if(button)button.classList.add('active');
+
+render();
+
+}
+
+function addHabit(){
+
+let name=document.getElementById('habitName').value.trim();
+
+let frequency=document.getElementById('frequency').value;
+
+if(!name)return;
+
+habits.push({name,frequency,done:false});
+
+save();render();
+
+}
+
+function addTask(){
+
+let name=document.getElementById('taskName').value.trim();
+
+let type=document.getElementById('taskType').value;
+
+let time=document.getElementById('taskTime').value;
+
+if(!name)return;
+
+tasks.push({name,type,time});
+
+save();render();
+
+}
+
+function render(){
+
+let html='';
+
+if(current==='daily'){
+
+html=`
+
+<div class="card">
+
+<div class="small">TODAY'S FOCUS</div>
+
+<h2>Build a day worth living.</h2>
+
+<div id="list"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Add a time block</h2>
+
+<input id="taskName" placeholder="What are you doing?">
+
+<input id="taskTime" type="time">
+
+<select id="taskType">
+
+<option value="hard">Hard · Fixed time</option>
+
+<option value="soft">Soft · Flexible time</option>
+
+<option value="event">Event</option>
+
+</select>
+
+<button onclick="addTask()">+ Add block</button>
+
+</div>
+
+<div class="card">
+
+<h2>My habits</h2>
+
+<input id="habitName" placeholder="e.g. Go to run club">
+
+<select id="frequency">
+
+<option value="Daily">Daily</option>
+
+<option value="Twice weekly">Twice weekly</option>
+
+<option value="Weekly">Weekly</option>
+
+<option value="Monthly">Monthly</option>
+
+</select>
+
+<button onclick="addHabit()">+ Add habit</button>
+
+</div>`;
+
+}else if(current==='weekly'){
+
+html=`<div class="card"><div class="small">WEEKLY OVERVIEW</div>
+
+<h2>Seven days. Your own rhythm.</h2>
+
+<div id="list"></div></div>
+
+<div class="card"><h2>Weekly habits</h2>
+
+${habits.map(h=>`<div class="task">${h.name}<span class="small"> · ${h.frequency}</span></div>`).join('')}
+
+</div>`;
+
+}else if(current==='monthly'){
+
+html=`<div class="card"><div class="small">MONTHLY OVERVIEW</div>
+
+<h2>Your month, intentionally.</h2>
+
+<div id="calendar"></div></div>`;
+
+}else{
+
+html=`<div class="card"><div class="small">LUNAR CYCLE</div>
+
+<h2>Observe the rhythm of the moon.</h2>
+
+<div style="font-size:65px;text-align:center">🌙</div>
+
+<p id="phase"></p>
+
+<div id="calendar"></div>
+
+</div>`;
+
+}
+
+document.getElementById('content').innerHTML=html;
+
+if(current==='daily'||current==='weekly'){
+
+let list=document.getElementById('list');
+
+if(list)list.innerHTML=tasks.map((t,i)=>`
+
+<div class="task">
+
+<div style="flex:1">
+
+<strong>${t.name}</strong>
+
+<div class="small">${t.time||'Flexible'} · ${t.type}</div>
+
+</div>
+
+<button onclick="removeTask(${i})">×</button>
+
+</div>`).join('')||'<p>No blocks yet. Add your first one.</p>';
+
+}
+
+if(current==='monthly'){
+
+let d=new Date(),year=d.getFullYear(),month=d.getMonth();
+
+document.getElementById('calendar').innerHTML=
+
+'<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">'+
+
+Array.from({length:new Date(year,month+1,0).getDate()},(_,i)=>
+
+`<div class="card" style="padding:9px;text-align:center">${i+1}</div>`).join('')+'</div>';
+
+}
+
+if(current==='moon'){
+
+let d=new Date(),synodic=29.530588853;
+
+let known=new Date(Date.UTC(2000,0,6,18,14));
+
+let days=(d-known)/86400000;
+
+let age=((days%synodic)+synodic)%synodic;
+
+let phases=['New Moon','Waxing Crescent','First Quarter',
+
+'Waxing Gibbous','Full Moon','Waning Gibbous',
+
+'Last Quarter','Waning Crescent'];
+
+let index=Math.floor(age/synodic*8);
+
+document.getElementById('phase').textContent=
+
+phases[index]+' · Approximate lunar age: '+age.toFixed(1)+' days';
+
+}
+
+}
+
+function removeTask(i){tasks.splice(i,1);save();render();}
+
+render();
+
+</script>
+
+</body>
+
+</html>
